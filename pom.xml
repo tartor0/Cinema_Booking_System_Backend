@@ -14,7 +14,7 @@
     </parent>
 
     <groupId>com.aptechph</groupId>
-    <artifactId>task_management_system</artifactId>
+    <artifactId>property_management_system</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>task_management_system</name>
     <description>Task management project</description>
