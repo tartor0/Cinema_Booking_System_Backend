@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.math.BigDecimal;
+import java.util.List;
 
 @Entity
 @Table(name = "properties")
@@ -26,12 +26,29 @@ public class Properties {
     private String description;
 
     @Column(nullable = false)
-    private BigDecimal price;
+    private String price;
 
     @Column(nullable = false)
     private String status;
 
-    @Column(name = "image_Url")
-    private String image_url;
+    @ElementCollection
+    @CollectionTable(name = "property_images", joinColumns = @JoinColumn(name = "property_id"))
+    @Column(name = "image_url")
+    private List<String> imageUrls;
+
+    @Column(nullable = false)
+    private String location;
+
+    @Column(nullable = false)
+    private Integer beds;
+
+    @Column(nullable = false)
+    private Integer baths;
+
+    @Column(nullable = false)
+    private Integer rooms;
+
+    @Column(name = "total_square_feet", nullable = false)
+    private Integer totalSquareFeet;
 
 }

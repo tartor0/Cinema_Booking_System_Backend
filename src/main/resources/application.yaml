@@ -14,11 +14,18 @@ spring:
         format_sql: true
     database-platform: org.hibernate.dialect.PostgreSQLDialect
 
-
   flyway:
     enabled: false
     fail-on-unsupported-database: false
     locations: classpath:db/migration
+
+  # ADD THIS SECTION FOR FILE UPLOADS
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+      file-size-threshold: 2KB
 
 server:
   port: 8080
@@ -27,3 +34,8 @@ logging:
   level:
     root: INFO
     org.hibernate.SQL: DEBUG
+
+cloudinary:
+  cloud-name: ds1ypuqmf
+  api-key: 522216432126788
+  api-secret: CzAcZEkGDTWJg6i9WL0SXONqreQ
