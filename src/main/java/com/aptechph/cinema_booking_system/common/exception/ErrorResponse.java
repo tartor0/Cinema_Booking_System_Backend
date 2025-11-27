@@ -1,4 +1,4 @@
-package com.aptechph.property_management_system.common.exception;
+package com.aptechph.cinema_booking_system.common.exception;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

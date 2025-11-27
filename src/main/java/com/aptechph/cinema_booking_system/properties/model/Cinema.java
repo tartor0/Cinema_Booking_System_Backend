@@ -1,4 +1,4 @@
-package com.aptechph.property_management_system.properties.model;
+package com.aptechph.cinema_booking_system.properties.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -14,7 +14,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @ToString
-public class Properties {
+public class Cinema {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

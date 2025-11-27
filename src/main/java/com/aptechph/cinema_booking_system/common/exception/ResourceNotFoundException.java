@@ -1,4 +1,4 @@
-package com.aptechph.property_management_system.common.exception;
+package com.aptechph.cinema_booking_system.common.exception;
 
 public class ResourceNotFoundException  extends RuntimeException{
     public ResourceNotFoundException(String message) {

@@ -14,7 +14,7 @@
     </parent>
 
     <groupId>com.aptechph</groupId>
-    <artifactId>property_management_system</artifactId>
+    <artifactId>cinema_booking_system</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>property_management_system</name>
     <description>Property Management System Backend</description>

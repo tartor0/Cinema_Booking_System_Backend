@@ -1,11 +1,11 @@
-package com.aptechph.property_management_system.properties.dto;
+package com.aptechph.cinema_booking_system.properties.dto;
 
 import lombok.Data;
 
 import java.util.List;
 
 @Data
-public class PropertyResponseDto {
+public class CinemaResponseDto {
     private Long id;
     private String title;
     private String description;

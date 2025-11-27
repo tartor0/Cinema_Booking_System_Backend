@@ -1,38 +1,37 @@
-package com.aptechph.property_management_system.properties.services.impl;
+package com.aptechph.cinema_booking_system.properties.services.impl;
 
-import com.aptechph.property_management_system.common.exception.ResourceNotFoundException;
-import com.aptechph.property_management_system.properties.dto.PropertyRequestDto;
-import com.aptechph.property_management_system.properties.dto.PropertyResponseDto;
-import com.aptechph.property_management_system.properties.mapper.PropertyMapper;
-import com.aptechph.property_management_system.properties.model.Properties;
-import com.aptechph.property_management_system.properties.repository.PropertyRepository;
-import com.aptechph.property_management_system.properties.services.PropertyService;
-import com.aptechph.property_management_system.properties.services.CloudinaryService;
+import com.aptechph.cinema_booking_system.common.exception.ResourceNotFoundException;
+import com.aptechph.cinema_booking_system.properties.dto.CinemaRequestDto;
+import com.aptechph.cinema_booking_system.properties.dto.CinemaResponseDto;
+import com.aptechph.cinema_booking_system.properties.mapper.CinemaMapper;
+import com.aptechph.cinema_booking_system.properties.model.Cinema;
+import com.aptechph.cinema_booking_system.properties.repository.CinemaBookingRepository;
+import com.aptechph.cinema_booking_system.properties.services.CinemaBookingService;
+import com.aptechph.cinema_booking_system.properties.services.CloudinaryService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
-public class PropertyServiceImpl implements PropertyService {
+public class CinemaBookingServiceImpl implements CinemaBookingService {
 
-    private final PropertyRepository propertyRepository;
-    private final PropertyMapper propertyMapper;
+    private final CinemaBookingRepository propertyRepository;
+    private final CinemaMapper propertyMapper;
     private final CloudinaryService cloudinaryService;
 
-    public PropertyServiceImpl(PropertyRepository propertyRepository,
-                               PropertyMapper propertyMapper,
-                               CloudinaryService cloudinaryService) {
+    public CinemaBookingServiceImpl(CinemaBookingRepository propertyRepository,
+                                    CinemaMapper propertyMapper,
+                                    CloudinaryService cloudinaryService) {
         this.propertyRepository = propertyRepository;
         this.propertyMapper = propertyMapper;
         this.cloudinaryService = cloudinaryService;
     }
 
     @Override
-    public PropertyResponseDto createProperty(PropertyRequestDto request) {
+    public CinemaResponseDto createProperty(CinemaRequestDto request) {
         List<String> imageUrls;
 
         try {
@@ -41,30 +40,30 @@ public class PropertyServiceImpl implements PropertyService {
             throw new RuntimeException("Failed to upload images", e);
         }
 
-        Properties entity = propertyMapper.toEntity(request);
+        Cinema entity = propertyMapper.toEntity(request);
         entity.setImageUrls(imageUrls);
 
-        Properties saved = propertyRepository.save(entity);
+        Cinema saved = propertyRepository.save(entity);
         return propertyMapper.toDto(saved);
     }
 
     @Override
-    public PropertyResponseDto getPropertyById(Long id) {
-        Properties property = propertyRepository.findById(id)
+    public CinemaResponseDto getPropertyById(Long id) {
+        Cinema property = propertyRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Property not found with id: " + id));
         return propertyMapper.toDto(property);
     }
 
     @Override
-    public List<PropertyResponseDto> getAllProperties() {
+    public List<CinemaResponseDto> getAllProperties() {
         return propertyRepository.findAll().stream()
                 .map(propertyMapper::toDto)
                 .toList();
     }
 
     @Override
-    public PropertyResponseDto updateProperty(Long id, PropertyRequestDto request) {
-        Properties property = propertyRepository.findById(id)
+    public CinemaResponseDto updateProperty(Long id, CinemaRequestDto request) {
+        Cinema property = propertyRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Property not found with id: " + id));
 
         property.setTitle(request.getTitle());
@@ -86,7 +85,7 @@ public class PropertyServiceImpl implements PropertyService {
             }
         }
 
-        Properties updated = propertyRepository.save(property);
+        Cinema updated = propertyRepository.save(property);
         return propertyMapper.toDto(updated);
     }
 

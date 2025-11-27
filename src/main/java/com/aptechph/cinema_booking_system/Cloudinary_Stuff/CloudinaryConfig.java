@@ -1,4 +1,4 @@
-package com.aptechph.property_management_system.Cloudinary_Stuff;
+package com.aptechph.cinema_booking_system.Cloudinary_Stuff;
 
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;

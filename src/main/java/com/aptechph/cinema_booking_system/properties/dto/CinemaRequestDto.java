@@ -1,4 +1,4 @@
-package com.aptechph.property_management_system.properties.dto;
+package com.aptechph.cinema_booking_system.properties.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -6,7 +6,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
 @Data
-public class PropertyRequestDto {
+public class CinemaRequestDto {
     @NotBlank(message = "title is required")
     private String title;
     private String description;
