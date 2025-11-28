@@ -6,9 +6,9 @@ import com.aptechph.cinema_booking_system.properties.dto.CinemaResponseDto;
 import java.util.List;
 
 public interface CinemaBookingService {
-    CinemaResponseDto createProperty(CinemaRequestDto request);
-    CinemaResponseDto getPropertyById(Long id);
-    List<CinemaResponseDto> getAllProperties();
-    CinemaResponseDto updateProperty(Long id, CinemaRequestDto request);
-    void deleteProperty(Long id);
+    CinemaResponseDto createCinemaBooking(CinemaRequestDto request);
+    CinemaResponseDto getCinemaBookingById(Long id);
+    List<CinemaResponseDto> getAllCinemaBookings();
+    CinemaResponseDto updateCinemaBooking(Long id, CinemaRequestDto request);
+    void deleteCinemaBooking(Long id);
 }

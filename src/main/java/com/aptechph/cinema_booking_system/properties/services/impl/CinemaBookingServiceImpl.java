@@ -18,82 +18,124 @@ import java.util.List;
 @Transactional
 public class CinemaBookingServiceImpl implements CinemaBookingService {
 
-    private final CinemaBookingRepository propertyRepository;
-    private final CinemaMapper propertyMapper;
+    private final CinemaBookingRepository cinemaBookingRepository;
+    private final CinemaMapper cinemaMapper;
     private final CloudinaryService cloudinaryService;
 
-    public CinemaBookingServiceImpl(CinemaBookingRepository propertyRepository,
-                                    CinemaMapper propertyMapper,
+    public CinemaBookingServiceImpl(CinemaBookingRepository cinemaBookingRepository,
+                                    CinemaMapper cinemaMapper,
                                     CloudinaryService cloudinaryService) {
-        this.propertyRepository = propertyRepository;
-        this.propertyMapper = propertyMapper;
+        this.cinemaBookingRepository = cinemaBookingRepository;
+        this.cinemaMapper = cinemaMapper;
         this.cloudinaryService = cloudinaryService;
     }
 
     @Override
-    public CinemaResponseDto createProperty(CinemaRequestDto request) {
-        List<String> imageUrls;
+    public CinemaResponseDto createCinemaBooking(CinemaRequestDto request) {
 
-        try {
-            imageUrls = cloudinaryService.uploadImages(request.getImages());
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to upload images", e);
+        Cinema cinema = cinemaMapper.toEntity(request);
+
+        // Upload files AFTER mapping
+        if (request.getPosters() != null && !request.getPosters().isEmpty()) {
+            try {
+                List<String> posterUrls = cloudinaryService.uploadImages(request.getPosters());
+                cinema.setPosterUrls(posterUrls);  // Set AFTER entity creation
+                System.out.println("Uploaded posters: " + posterUrls);
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to upload posters", e);
+            }
         }
 
-        Cinema entity = propertyMapper.toEntity(request);
-        entity.setImageUrls(imageUrls);
+        if (request.getTrailer() != null && !request.getTrailer().isEmpty()) {
+            try {
+                String trailerUrl = cloudinaryService.uploadVideo(request.getTrailer());
+                cinema.setTrailerUrl(trailerUrl);  // Set AFTER entity creation
+                System.out.println("Uploaded trailer: " + trailerUrl);
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to upload trailer", e);
+            }
+        }
 
-        Cinema saved = propertyRepository.save(entity);
-        return propertyMapper.toDto(saved);
+        Cinema saved = cinemaBookingRepository.save(cinema);
+
+        // Debug print
+        System.out.println("Saved posterUrls: " + saved.getPosterUrls());
+        System.out.println("Saved trailerUrl: " + saved.getTrailerUrl());
+
+        return cinemaMapper.toDto(saved);
     }
 
     @Override
-    public CinemaResponseDto getPropertyById(Long id) {
-        Cinema property = propertyRepository.findById(id)
+    public CinemaResponseDto getCinemaBookingById(Long id) {
+        Cinema cinema = cinemaBookingRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Property not found with id: " + id));
-        return propertyMapper.toDto(property);
+        return cinemaMapper.toDto(cinema);
     }
 
     @Override
-    public List<CinemaResponseDto> getAllProperties() {
-        return propertyRepository.findAll().stream()
-                .map(propertyMapper::toDto)
+    public List<CinemaResponseDto> getAllCinemaBookings() {
+        return cinemaBookingRepository.findAll().stream()
+                .map(cinemaMapper::toDto)
                 .toList();
     }
 
     @Override
-    public CinemaResponseDto updateProperty(Long id, CinemaRequestDto request) {
-        Cinema property = propertyRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Property not found with id: " + id));
+    public CinemaResponseDto updateCinemaBooking(Long id, CinemaRequestDto request) {
+        Cinema cinema = cinemaBookingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Booking not found with id: " + id));
 
-        property.setTitle(request.getTitle());
-        property.setDescription(request.getDescription());
-        property.setPrice(request.getPrice());
-        property.setLocation(request.getLocation());
-        property.setBeds(request.getBeds());
-        property.setBaths(request.getBaths());
-        property.setRooms(request.getRooms());
-        property.setTotalSquareFeet(request.getTotalSquareFeet());
-        property.setStatus(request.getStatus());
+        // Map simple fields
+        cinema.setTitle(request.getTitle());
+        cinema.setDescription(request.getDescription());
+        cinema.setGenre(request.getGenre());
+        cinema.setDuration(request.getDuration());
+        cinema.setRating(request.getRating());
+        cinema.setReleaseDate(request.getReleaseDate());
+        cinema.setDirector(request.getDirector());
+        cinema.setProducer(request.getProducer());
+        cinema.setWriter(request.getWriter());
+        cinema.setAverageRating(request.getAverageRating());
+        cinema.setStateOfMovie(request.getStateOfMovie());
+        cinema.setAgeRestriction(request.getAgeRestriction());
+        cinema.setPlotSummary(request.getPlotSummary());
+        cinema.setBasePrice(request.getBasePrice());
+        cinema.setBookingStartDate(request.getBookingStartDate());
+        cinema.setBookingEndDate(request.getBookingEndDate());
+        cinema.setTotalBookings(request.getTotalBookings());
+        cinema.setAvailableAtLocations(request.getAvailableAtLocations());
+        cinema.setCast(request.getCast());
 
-        if (request.getImages() != null && !request.getImages().isEmpty()) {
+        // Handle images (posters)
+        if (request.getPosters() != null && !request.getPosters().isEmpty()) {
             try {
-                List<String> imageUrls = cloudinaryService.uploadImages(request.getImages());
-                property.setImageUrls(imageUrls);
+                List<String> posterUrls = cloudinaryService.uploadImages(request.getPosters());
+                cinema.setPosterUrls(posterUrls);
             } catch (IOException e) {
                 throw new RuntimeException("Failed to upload images", e);
             }
         }
 
-        Cinema updated = propertyRepository.save(property);
-        return propertyMapper.toDto(updated);
+        // Handle trailer upload
+        if (request.getTrailer() != null && !request.getTrailer().isEmpty()) {
+            try {
+                String trailerUrl = cloudinaryService.uploadVideo(request.getTrailer());
+                cinema.setTrailerUrl(trailerUrl);
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to upload trailer", e);
+            }
+        }
+
+
+        Cinema updated = cinemaBookingRepository.save(cinema);
+        return cinemaMapper.toDto(updated);
     }
 
+
     @Override
-    public void deleteProperty(Long id) {
-        if (!propertyRepository.existsById(id)) {
+    public void deleteCinemaBooking(Long id) {
+        if (!cinemaBookingRepository.existsById(id)) {
             throw new ResourceNotFoundException("Property not found with id: " + id);
         }
-        propertyRepository.deleteById(id);
+        cinemaBookingRepository.deleteById(id);
     }
 }

@@ -40,6 +40,23 @@ public class CloudinaryService {
         return imageUrls;
     }
 
+    public String uploadVideo(MultipartFile file) throws IOException {
+        if (file == null || file.isEmpty()) {
+            return null;
+        }
+
+        Map uploadResult = cloudinary.uploader().upload(
+                file.getBytes(),
+                ObjectUtils.asMap(
+                        "folder", "cinema_trailers", // separate folder for organization
+                        "resource_type", "video"
+                )
+        );
+
+        return (String) uploadResult.get("secure_url");
+    }
+
+
     public void deleteImage(String imageUrl) throws IOException {
         // Extract public_id from URL
         String publicId = extractPublicId(imageUrl);

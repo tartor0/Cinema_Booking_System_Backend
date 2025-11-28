@@ -3,19 +3,35 @@ package com.aptechph.cinema_booking_system.properties.dto;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @Data
 public class CinemaRequestDto {
-    @NotBlank(message = "title is required")
+
+    @NotBlank(message = "Title is required")
     private String title;
+
     private String description;
-    private String price;
-    private String status;
-    private List<MultipartFile> images;
-    private String location;
-    private Integer beds;
-    private Integer baths;
-    private Integer rooms;
-    private Integer totalSquareFeet;
+    private String genre;
+    private Integer duration;
+    private String rating;
+    private LocalDate releaseDate;
+    private List<MultipartFile> posters;
+    private MultipartFile trailer;
+    private List<String> cast;
+    private String director;
+    private String producer;
+    private String writer;
+    private Double averageRating;
+    private String stateOfMovie; //state of movie coming out soon or not or smth
+    private List<String> availableAtLocations;
+    private String ageRestriction;
+    private String plotSummary;
+    private Double basePrice;
+    private LocalDate bookingStartDate;
+    private LocalDate bookingEndDate;
+    private Long totalBookings;
+
 }

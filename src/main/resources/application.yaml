@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/property_management_system
+    url: jdbc:postgresql://localhost:5432/cinema_booking_system
     username: postgres
     password: Tartor
     driver-class-name: org.postgresql.Driver

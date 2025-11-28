@@ -13,65 +13,68 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/properties")
+@RequestMapping("/api/v1/cinemas")
 @CrossOrigin(origins = "http://localhost:5173")
 public class BookingController {
 
-    private final CinemaBookingService propertyService;
+    private final CinemaBookingService cinemaBookingService;
     private final ObjectMapper objectMapper;
 
-    public BookingController(CinemaBookingService propertyService, ObjectMapper objectMapper) {
-        this.propertyService = propertyService;
+    public BookingController(CinemaBookingService cinemaBookingService, ObjectMapper objectMapper) {
+        this.cinemaBookingService = cinemaBookingService;
         this.objectMapper = objectMapper;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<CinemaResponseDto> createProperty(
-            @RequestParam("property") String propertyJson,
-            @RequestParam(value = "images", required = false) List<MultipartFile> images) {
+    public ResponseEntity<CinemaResponseDto> createCinemaBooking(
+            @RequestParam("cinemaBooking") String propertyJson,
+            @RequestParam(value = "trailer", required = false) MultipartFile trailer,
+            @RequestParam(value = "posters", required = false) List<MultipartFile> posters) {
 
         try {
-            // Parse JSON string to DTO
             CinemaRequestDto request = objectMapper.readValue(propertyJson, CinemaRequestDto.class);
-            request.setImages(images);
+            request.setTrailer(trailer);
+            request.setPosters(posters);
 
-            CinemaResponseDto response = propertyService.createProperty(request);
+            CinemaResponseDto response = cinemaBookingService.createCinemaBooking(request);
             return ResponseEntity.created(
-                            URI.create("/api/v1/properties/" + response.getId()))
+                            URI.create("/api/v1/cinemas/" + response.getId()))
                     .body(response);
         } catch (Exception e) {
-            throw new RuntimeException("Failed to process property data: " + e.getMessage(), e);
+            throw new RuntimeException("Failed to process cinema data: " + e.getMessage(), e);
         }
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<CinemaResponseDto> updateProperty(
+    public ResponseEntity<CinemaResponseDto> updateCinemaBooking(
             @PathVariable Long id,
-            @RequestParam("property") String propertyJson,
-            @RequestParam(value = "images", required = false) List<MultipartFile> images) {
+            @RequestParam("cinemaBooking") String propertyJson,
+            @RequestParam(value = "trailer", required = false) MultipartFile trailer,
+            @RequestParam(value = "posters", required = false) List<MultipartFile> posters) {
 
         try {
             CinemaRequestDto request = objectMapper.readValue(propertyJson, CinemaRequestDto.class);
-            request.setImages(images);
-            return ResponseEntity.ok(propertyService.updateProperty(id, request));
+            request.setTrailer(trailer);
+            request.setPosters(posters);
+            return ResponseEntity.ok(cinemaBookingService.updateCinemaBooking(id, request));
         } catch (Exception e) {
-            throw new RuntimeException("Failed to process property data: " + e.getMessage(), e);
+            throw new RuntimeException("Failed to process cinema data: " + e.getMessage(), e);
         }
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CinemaResponseDto> getProperty(@PathVariable Long id) {
-        return ResponseEntity.ok(propertyService.getPropertyById(id));
+    public ResponseEntity<CinemaResponseDto> getCinemaBookingById(@PathVariable Long id) {
+        return ResponseEntity.ok(cinemaBookingService.getCinemaBookingById(id));
     }
 
     @GetMapping
-    public ResponseEntity<List<CinemaResponseDto>> getAllProperties() {
-        return ResponseEntity.ok(propertyService.getAllProperties());
+    public ResponseEntity<List<CinemaResponseDto>> getAllCinemaBookings() {
+        return ResponseEntity.ok(cinemaBookingService.getAllCinemaBookings());
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProperty(@PathVariable Long id) {
-        propertyService.deleteProperty(id);
+    public ResponseEntity<Void> deleteCinemaBooking(@PathVariable Long id) {
+        cinemaBookingService.deleteCinemaBooking(id);
         return ResponseEntity.noContent().build();
     }
 }
